@@ -41,7 +41,7 @@
 | Route sensitif tanpa autentikasi ditolak | PASS — `/api/v1/me` smoke mengembalikan `401 AUTHENTICATION_REQUIRED` |
 | Error tercatat tanpa membocorkan secret/payload sensitif | PASS — structured redaction test dan safe error envelope |
 | Migration repeatable | PASS — first `migrate deploy` applied one migration; second deploy reported no pending migrations |
-| Test suite dasar berjalan di CI | PASS — CI workflow runs migration twice, database verification, lint, typecheck, tests, build, and audit |
+| Test suite dasar berjalan di CI | PASS — [GitHub Actions run #2](https://github.com/hikmareta/financial-hub/actions/runs/50054396629) completed successfully |
 | Private storage tidak menghasilkan URL publik permanen | PASS — adapter menolak `publicUrl`, object dimulai `QUARANTINED` |
 | Tidak ada default credential production | PASS — tidak ada seed; production config menolak memory/placeholder secret |
 
@@ -61,7 +61,8 @@ Local checks yang berhasil:
 - staging standalone `/api/health/live` — HTTP 200
 - staging `/api/health/ready` — HTTP 200, database/storage `ok`
 - unauthenticated `/api/v1/me` — HTTP 401
-- CI-equivalent run against an empty PostgreSQL container — PASS
+- GitHub Actions run #2 (`b6e09fa`) — PASS; migration, database verification,
+  lint, typecheck, test, build, and audit all succeeded
 
 Database development menggunakan host port `127.0.0.1:55432` untuk menghindari
 konflik dengan PostgreSQL host pada port `5432`. CI menjalankan migration dua kali
