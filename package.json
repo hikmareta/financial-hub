@@ -1,0 +1,45 @@
+{
+  "name": "perwakilan-finance-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Foundation engineering baseline for Perwakilan Finance Hub",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node .next/standalone/server.js",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "db:generate": "prisma generate",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:validate": "prisma validate",
+    "db:verify": "tsx scripts/verify-database.ts",
+    "ci:check": "npm run db:validate && npm run db:generate && npm run lint && npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@prisma/client": "6.12.0",
+    "next": "16.5.3",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.36.0",
+    "@types/node": "24.5.2",
+    "@types/react": "19.1.13",
+    "@types/react-dom": "19.1.9",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "9.36.0",
+    "eslint-config-next": "16.5.3",
+    "prisma": "6.12.0",
+    "tsx": "4.20.5",
+    "typescript": "5.9.2",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

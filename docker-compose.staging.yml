@@ -1,0 +1,40 @@
+services:
+  migrate:
+    build:
+      context: .
+      target: migrator
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL}
+    command: ["npx", "prisma", "migrate", "deploy"]
+
+  app:
+    build:
+      context: .
+      target: runner
+    environment:
+      NODE_ENV: production
+      APP_ENV: staging
+      APP_URL: ${APP_URL:?set APP_URL}
+      DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL}
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET}
+      SESSION_TTL_SECONDS: ${SESSION_TTL_SECONDS:?set SESSION_TTL_SECONDS}
+      STORAGE_DRIVER: ${STORAGE_DRIVER:?set STORAGE_DRIVER}
+      STORAGE_ROOT: ${STORAGE_ROOT:?set STORAGE_ROOT}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:?set MAX_UPLOAD_BYTES}
+      LOG_LEVEL: ${LOG_LEVEL:?set LOG_LEVEL}
+      LOG_REDACTION_MODE: strict
+    ports:
+      - "3000:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    volumes:
+      - private_storage:/var/lib/finance-hub/private
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  private_storage:

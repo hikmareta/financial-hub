@@ -1,0 +1,56 @@
+name: Foundation CI
+
+on:
+  push:
+    branches: ["main", "develop"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: finance_hub_test
+          POSTGRES_USER: finance_hub
+          POSTGRES_PASSWORD: ci-only-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U finance_hub -d finance_hub_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      NODE_ENV: test
+      APP_ENV: test
+      APP_URL: http://localhost:3000
+      DATABASE_URL: postgresql://finance_hub:ci-only-password@localhost:5432/finance_hub_test?schema=public
+      SESSION_SECRET: ci-test-secret-that-is-longer-than-32-characters
+      SESSION_TTL_SECONDS: 3600
+      STORAGE_DRIVER: memory
+      STORAGE_ROOT: ./storage/test
+      MAX_UPLOAD_BYTES: 10485760
+      LOG_LEVEL: silent
+      LOG_REDACTION_MODE: strict
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run db:validate
+      - run: npm run db:generate
+      - run: npm run db:migrate:deploy
+      - run: npm run db:migrate:deploy
+      - run: npm run db:verify
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test -- --reporter=verbose
+      - run: npm run build
+      - run: npm audit --audit-level=high
