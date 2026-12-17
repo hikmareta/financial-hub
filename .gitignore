@@ -8,7 +8,7 @@ dist/
 .env.*
 !.env.example
 prisma/.env
-storage/
+/storage/
 *.log
 REALISASI PER DETIL 2026 - SIMKEU SAKTI.xlsx
 !.github/
